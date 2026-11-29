@@ -622,3 +622,23 @@ Honestly it is unclear to say whether or not the change helped. All the tries fo
 ---
 
 📖 **How to run this project: [RUNNING.md](RUNNING.md)**
+
+---
+
+## Capstone
+
+
+
+**The Shape**
+
+C -- Extend one Capability. 
+Adding a branch that allows the agent to retry the search when there are initially no matches. The system will first drop the max_price filter then the size filter. The user will be notified when these fields are changed.
+
+
+Out of scope:
+- **Ranking.** I'm not changing how `search_listings` scores or breaks ties,
+  even though a retry can now surface a weak match (for example "combat
+  boots" finds Suede Chelsea Boots).
+- **Dropping the description.** The retry never touches the keywords. A
+  search without them would return an essentially random item.
+
