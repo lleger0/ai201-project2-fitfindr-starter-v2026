@@ -246,3 +246,42 @@ history is what shows your criteria existed before your results did.
 units.
 
 `results/` is deliberately **not** in `.gitignore`.
+
+
+## Capstone
+
+**Running It**
+This project can be run by user the render link or locally. 
+
+*Running it locally*
+
+Before attempting to run this, ensure to follow the steps in the "Before your first class" section to first get this project running. This means making sure that a .env file is created, having a virtual environment, and having dependencies installed. Most importantly, a gemini api key will be needed to be created. This will be stored in the .env file where it says "your-key-here". Instructions on how to generate the key are also listed in that file.
+
+Running this will require two terminal windows. One of the windows will run the server and the other will be used to send the query.
+
+In the first terminal window, run `python serve.py`. This starts the server.
+In the second terminal window this can be ran as an example:
+
+```
+curl.exe -X POST http://127.0.0.1:5000/ask -H "Content-Type: application/json" -d '{\"query\": \"graphic tee under $30\"}'                           
+```
+
+In powershell, it is important that the whole command is written on 1 line and any quotes inside of a string has an escape character '\'.
+If the device that your running on is not Windows, then instead of `curl.exe` use `curl`. 
+After query, the desired query can be inputed. In the example I used `graphic tee under 30` that can be replaced.
+
+
+*Running with render*
+The render link is https://ai201-project2-fitfindr-starter-v2026-hfvq.onrender.com/ask
+`ask` is used as the port.
+To run this project using that link the curl command will be used. This is an example command using powershell:
+```
+$ curl.exe -X POST https://ai201-project2-fitfindr-starter-v2026-hfvq.onrender.com/ask -H "Content-Type: application/json" -d '{\"query\": \"graphic tee under $30\"}'
+```
+In powershell, it is important that the whole command is written on 1 line and any quotes inside of a string has an escape character '\'.
+If the device that your running on is not Windows, then instead of `curl.exe` use `curl`. 
+
+After query, the desired query can be inputed. In the example I used `graphic tee under 30` that can be replaced.
+
+
+
