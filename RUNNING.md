@@ -255,11 +255,13 @@ This project can be run by user the render link or locally.
 
 *Running it locally*
 
-Before attempting to run this, ensure to follow the steps in the "Before your first class" section to first get this project running. This means making sure that a .env file is created, having a virtual environment, and having dependencies installed. Most importantly, a gemini api key will be needed to be created. This will be stored in the .env file where it says "your-key-here". Instructions on how to generate the key are also listed in that file.
+Before attempting to run this, ensure to follow the steps in the "Before your first class" section to first get this project running. This means running the bash commands for your respective machine and making sure that a .env file is created, having a virtual environment, and having dependencies installed. Most importantly, a gemini api key will be needed to be created. This will be stored in the .env file where it says "your-key-here". Instructions on how to generate the key are also listed in that file.
 
 Running this will require two terminal windows. One of the windows will run the server and the other will be used to send the query.
 
 In the first terminal window, run `python serve.py`. This starts the server.
+Depending on the terminal or machine a different variation of the python command may have to be used such as `python3` or `python.exe`.
+
 In the second terminal window this can be ran as an example:
 
 ```
@@ -270,8 +272,11 @@ In powershell, it is important that the whole command is written on 1 line and a
 If the device that your running on is not Windows, then instead of `curl.exe` use `curl`. 
 After query, the desired query can be inputed. In the example I used `graphic tee under 30` that can be replaced.
 
+Upon running the curl command a dictionary with all the fitfinder related values will be returned. The terminal with server will have the trace. 
+
 
 *Running with render*
+
 The render link is https://ai201-project2-fitfindr-starter-v2026-hfvq.onrender.com/ask
 `ask` is used as the port.
 To run this project using that link the curl command will be used. This is an example command using powershell:
@@ -283,5 +288,4 @@ If the device that your running on is not Windows, then instead of `curl.exe` us
 
 After query, the desired query can be inputed. In the example I used `graphic tee under 30` that can be replaced.
 
-
-
+Upon running the curl command a dictionary with all the fitfinder related values will be returned.
