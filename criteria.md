@@ -137,3 +137,21 @@ When asked for clothes under a price the model shouldn't return anything above t
      A number you missed stays where it is, gets diagnosed, and gets a fix
      attempted. That's where the points are.
      ───────────────────────────────────────────────────────────────────────── -->
+# Capstone
+
+## 1 Retry attempt is documented in 3 of 3 times. 
+**Why this target:** This is to ensure that it is clear to the user when a retry attempt is being made. The system must always have proper documentation.
+
+## 2 An impossible query stops before the second tool. Target 3 of 3
+**Why this target:** This is to ensure that the retry function works properly. If a query gets retried and there are still no matches, it must not go on to the second tool.
+
+## 3 Run takes under 5 seconds when ran locally. This does not include runs that are affected by rate limit. Target 4 of 5
+**Why this target:** This is a criteria for performance. This is to ensure that the user does not have to wait to long to get a result. A target of 4 of 5 is selected in case of outliers.
+
+## 4 All runs both successful and unsuccessful appear in the logs and include time stamps. Target 3 of 3 tries
+**Why this target:** This is to ensure that there is a proper paper trail for every run in the system. 
+
+## 5 All retry attempts are accessible. This means trying without size then trying without price. Target 3 of 3. This means testing 2 cases 3 times: no size, no size and no price
+**Why this target:** This is to ensure that all retry fields are accessible. This means that both the size and price fields can be used.
+
+
