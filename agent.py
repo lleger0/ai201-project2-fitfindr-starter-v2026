@@ -47,6 +47,8 @@ def new_session(query: str, wardrobe: dict) -> dict:
         "outfit_suggestion": None,   # what suggest_outfit returned
         "fit_card": None,            # what create_fit_card returned
         "error": None,               # set when the run ended early
+        "relaxed": [],               # filters dropped by the retry, in the order dropped
+        "notice": None,              # tells the user what the retry changed
     }
 
 
@@ -145,6 +147,15 @@ def run_agent(query: str, wardrobe: dict) -> dict:
         session["error"] naming what the user could change, and return the
         session without calling suggest_outfit. Otherwise take the first
         result, put it in session["selected_item"], and continue.
+
+    Capstone extension — the retry, which sits inside that branch:
+
+        Before giving up on an empty search, drop the filters the user set,
+        one at a time — size first, then the price ceiling — and search again
+        after each. Stop at the first search that finds something, record what
+        was dropped in session["relaxed"], and say so in session["notice"].
+        If nothing was set to drop, or every retry is empty too, stop exactly
+        as before.
     """
     session = new_session(query, wardrobe)
     steps = 0
@@ -176,11 +187,38 @@ def run_agent(query: str, wardrobe: dict) -> dict:
         )
 
         # ── THE BRANCH ────────────────────────────────────────────────────────
+        # Capstone: an empty search retries with looser filters before it
+        # stops. Each retry is another time round the loop, so it counts.
+        retry_filters = dict(parsed)
+        for field in _RELAX_ORDER:
+            if results or retry_filters[field] is None:
+                continue
+            steps += 1
+            trace.check_iterations(steps)
+            retry_filters[field] = None
+            session["relaxed"].append(field)
+            results = call_tool("search_listings", {
+                "description": retry_filters["description"],
+                "size": retry_filters["size"],
+                "max_price": retry_filters["max_price"],
+                })
+            session["search_results"] = results
+            trace.step(
+                f"retry without {field}",
+                inputs=str(retry_filters),
+                returned=results,
+                note=f"{len(results)} match(es)",
+            )
+
+        if results and session["relaxed"]:
+            session["notice"] = _relaxed_notice(parsed, session["relaxed"])
+
         if not results:
-            session["error"] = _nothing_found_message(parsed)
+            session["error"] = _nothing_found_message(parsed, session["relaxed"])
             trace.step(
                 "branch",
-                note="search returned []: stopping before suggest_outfit",
+                note=f"search returned [] after {len(session['relaxed'])} retry(ies): "
+                     "stopping before suggest_outfit",
             )
             return session
 
@@ -225,7 +263,28 @@ def run_agent(query: str, wardrobe: dict) -> dict:
     return session
 
 
-def _nothing_found_message(parsed: dict) -> str:
+# Which filters the retry may drop, in the order it drops them. 
+# Max Price is dropped first. A person's size is much harder to negotiate than price. 
+# After that size is dropped. The wrong size could potentially be tailored.
+# The description is never dropped — without it the "match" is random.
+_RELAX_ORDER = ("max_price", "size")
+
+
+def _relaxed_notice(parsed: dict, relaxed: list[str]) -> str:
+    """Tell the user what the retry dropped, so a looser match isn't passed off
+    as the one they asked for."""
+    dropped = []
+    if "size" in relaxed:
+        dropped.append(f"size {parsed['size']}")
+    if "max_price" in relaxed:
+        dropped.append(f"the ${parsed['max_price']:g} price ceiling")
+    return (
+        f"Nothing matched exactly, so I searched again without "
+        f"{' and '.join(dropped)}. This is the closest match, not an exact one."
+    )
+
+
+def _nothing_found_message(parsed: dict, relaxed: list[str] = ()) -> str:
     """
     What to say when the search comes back empty.
 
@@ -239,15 +298,23 @@ def _nothing_found_message(parsed: dict) -> str:
     if parsed["max_price"] is not None:
         tried.append(f"under ${parsed['max_price']:g}")
 
+    # A filter the retry already dropped isn't worth suggesting: the agent
+    # tried that, and it found nothing either.
     suggestions = ["try broader words — 'jacket' finds more than 'cropped corduroy jacket'"]
-    if parsed["size"]:
+    if parsed["size"] and "size" not in relaxed:
         suggestions.append("drop the size, or try a neighbouring one")
-    if parsed["max_price"] is not None:
+    if parsed["max_price"] is not None and "max_price" not in relaxed:
         suggestions.append(f"raise the price ceiling above ${parsed['max_price']:g}")
+
+    also = ""
+    if relaxed:
+        dropped = ["the size" if f == "size" else "the price ceiling" for f in relaxed]
+        also = f"I also searched without {' and '.join(dropped)}, and that found nothing too.\n"
 
     return (
         "Nothing in the listings matched " + ", ".join(tried) + ".\n"
-        "Things to change: " + "; ".join(suggestions) + "."
+        + also
+        + "Things to change: " + "; ".join(suggestions) + "."
     )
 
 
@@ -260,6 +327,8 @@ def _show(session: dict) -> None:
         return
 
     item = session["selected_item"] or {}
+    if session["notice"]:
+        print(f"  notice:   {session['notice']}")
     print(f"  found:    {item.get('title')} — ${item.get('price')} on {item.get('platform')}")
     print(f"  outfit:   {session['outfit_suggestion']}")
     print(f"  fit card: {session['fit_card']}")
@@ -271,6 +340,12 @@ if __name__ == "__main__":
     print("=== A query the data can match ===")
     _show(run_agent(
         query="looking for a vintage graphic tee under $30",
+        wardrobe=get_example_wardrobe(),
+    ))
+
+    print("\n=== A query that only matches once the size is dropped ===")
+    _show(run_agent(
+        query="denim jacket size XXS",
         wardrobe=get_example_wardrobe(),
     ))
 
