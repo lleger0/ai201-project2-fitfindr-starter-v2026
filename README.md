@@ -627,6 +627,7 @@ Honestly it is unclear to say whether or not the change helped. All the tries fo
 
 ## Capstone
 
+**What This Extends*
 
 
 **The Shape**
@@ -642,3 +643,42 @@ Out of scope:
 - **Dropping the description.** The retry never touches the keywords. A
   search without them would return an essentially random item.
 
+
+**Running It**
+Instructions for running this application using a server is located in RUNNING.md under Capstone. 
+
+**Instrumentation**
+What each log record holds, and at least ten entries pasted as text
+
+```
+{"timestamp": "2026-11-29T18:41:28+00:00", "query": "graphic tee under $30", "output": "Score this super cute early 2000s baby tee with a butterfly graphic from depop for only $18. It's a fitted crop length with a tag that says medium, though it definitely fits more like a small. I'm obsessed with how the pink and purple print pops whether I'm dressing it down with baggy jeans or leaning into that edgy contrast with a black jacket and boots.", "seconds": 6.0, "model_calls": 2, "prompt_tokens": 697, "output_tokens": 225}
+{"timestamp": "2026-11-29T18:41:34+00:00", "query": "graphic tee under $30", "output": "Obsessed with this super cute early 2000s baby tee with butterfly graphic I just scored on Depop. It's a fitted crop length with a pink and purple print, and for only $18 it totally makes the whole Y2K streetwear vibe. Just a heads up that the tag says medium, but it definitely fits more like a small.", "seconds": 2.2, "model_calls": 2, "prompt_tokens": 768, "output_tokens": 287}
+{"timestamp": "2026-11-29T18:41:38+00:00", "query": "graphic tee under $30", "output": "Found this super cute early 2000s baby tee with a butterfly graphic on Depop for just eighteen bucks. The tag says medium, but it fits more like a small with that perfect fitted crop length. Paired it with baggy denim and chunky sneakers today for the ultimate Y2K throwback moment.", "seconds": 2.52, "model_calls": 2, "prompt_tokens": 750, "output_tokens": 257}
+{"timestamp": "2026-11-29T18:41:42+00:00", "query": "graphic tee under $30", "output": "Scored this super cute early 2000s baby tee with a butterfly graphic on Depop for just eighteen dollars and I'm obsessed. It's a fitted crop length with a tag that says medium, but definitely fits more like a small. Honestly just living out my best Y2K streetwear dreams today.", "seconds": 2.0, "model_calls": 2, "prompt_tokens": 731, "output_tokens": 241}
+{"timestamp": "2026-11-29T18:41:46+00:00", "query": "graphic tee under $30", "output": "Scored this super cute early 2000s baby tee with a butterfly graphic for just eighteen dollars on Depop. It’s a fitted crop length with a tag that says medium, though honestly it fits more like a small. Giving major Y2K streetwear contrast today paired with my favorite baggy jeans and chunky sneakers.", "seconds": 2.27, "model_calls": 2, "prompt_tokens": 713, "output_tokens": 224}
+{"timestamp": "2026-11-29T18:41:49+00:00", "query": "graphic tee under $30", "output": "Found the ultimate Y2K baby tee with a super cute butterfly graphic on Depop for just $18. It's a fitted crop length with a tag that says medium, but definitely fits more like a small. I love wearing it with baggy dark wash jeans and chunky sneakers for that effortless 90s skater vibe.", "seconds": 2.3, "model_calls": 2, "prompt_tokens": 714, "output_tokens": 225}
+{"timestamp": "2026-11-29T18:41:53+00:00", "query": "graphic tee under $30", "output": "Score this super cute early 2000s baby tee with butterfly graphic on Depop for just eighteen dollars. It has a fitted crop length and fits more like a small even though the tag says medium. I love throwing it on with baggy jeans for that ultimate Y2K streetwear vibe.", "seconds": 2.02, "model_calls": 2, "prompt_tokens": 708, "output_tokens": 212}
+{"timestamp": "2026-11-29T18:42:28+00:00", "query": "graphic tee under $30", "output": "scored this super cute early 2000s baby tee with a butterfly graphic on Depop for just $18. it's a fitted crop length with a tag that says medium, but definitely fits like a small. throwing it on with baggy jeans and chunky sneakers gives me the ultimate nostalgic streetwear vibe.", "seconds": 33.42, "model_calls": 2, "prompt_tokens": 700, "output_tokens": 208}
+{"timestamp": "2026-11-29T18:42:34+00:00", "query": "graphic tee under $30", "output": "Obsessed with this super cute early 2000s baby tee with the butterfly graphic and pink and purple tones. It’s a fitted crop length and while the tag says medium, it definitely fits more like a small. Snagged it on Depop for just $18 and it’s giving major nostalgic Y2K street style.", "seconds": 2.04, "model_calls": 2, "prompt_tokens": 705, "output_tokens": 221}
+{"timestamp": "2026-11-29T18:42:41+00:00", "query": "graphic tee under $30", "output": "Obsessed with this super cute early 2000s baby tee with butterfly graphic I just scored. It has a fitted crop length, and though the tag says medium it definitely fits more like a small. Snagged it on depop for just $18.00 and I'm leaning into that sweet-meets-edgy Y2K vibe today.", "seconds": 2.18, "model_calls": 2, "prompt_tokens": 719, "output_tokens": 240}
+
+{"timestamp": "2026-11-29T19:06:08+00:00", "query": "graphic tee under $30", "output": "Still not over scoring this super cute early 2000s baby tee with a butterfly graphic on Depop for just eighteen bucks. The fitted crop length is giving major Y2K energy, though fair warning that the tag says medium but it definitely fits like a small. I love styling it with baggy jeans to balance out the girly pastel vibes.", "seconds": 3.59, "model_calls": 2, "prompt_tokens": 716, "output_tokens": 231, "re_entry": []}
+{"timestamp": "2026-11-29T19:07:14+00:00", "query": "denim jacket size XXS", "output": "Finally scored this vintage Wrangler cropped denim jacket on Poshmark for $42 and I'm obsessed. The light wash and structured shoulders give it such a good 90s streetwear vibe. It’s a total blank canvas with no patches or pins, so I might actually customize it later.", "seconds": 3.04, "model_calls": 2, "prompt_tokens": 708, "output_tokens": 219, "re_entry": ["size"]}
+{"timestamp": "2026-11-29T19:08:48+00:00", "query": "sunglasses", "output": "Nothing in the listings matched description 'sunglasses'.\nThings to change: try broader words — 'jacket' finds more than 'cropped corduroy jacket'.", "seconds": 0.7, "model_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "re_entry": []}
+{"timestamp": "2026-11-29T19:13:21+00:00", "status": "rejected", "error": "no query in the request body"}
+```
+
+
+**What It Costs**
+
+In 10 runs, the prompt token average is 720.5. The output token average is 234.
+The cost of one run is calculated by taking the tokens spent so far and subtracting it by the tokens spent after running the system. This calculation is located in `serve.py`.
+
+
+**Run Log and Verdicts**
+**The Improvement**
+**What's still Broken**
+
+
+
+**How I used AI**

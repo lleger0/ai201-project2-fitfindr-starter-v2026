@@ -178,7 +178,8 @@ def ask():
             output=session["fit_card"] or session["error"],
             seconds=seconds, model_calls=generate.call_count() - calls,
             prompt_tokens=after["prompt"] - before["prompt"],
-            output_tokens=after["output"] - before["output"])
+            output_tokens=after["output"] - before["output"],
+            re_entry = session["relaxed"])
 
     
 
