@@ -152,6 +152,11 @@ def ask():
 
     failure = None
     session = None
+    # for calculating cost per run
+    import generate
+    before, calls = generate.token_counts(), generate.call_count()
+
+    # running the agent
     with _one_at_a_time:
         started = time.perf_counter()
         try:
@@ -165,9 +170,17 @@ def ask():
     if failure is not None:
         log_run(status="crashed", query=query, error=failure, seconds=seconds)
         return jsonify({"error": failure}), 500
+    
+    # calculating cost per run
+    after = generate.token_counts()
+
     log_run(query=query, 
             output=session["fit_card"] or session["error"],
-            seconds=seconds)
+            seconds=seconds, model_calls=generate.call_count() - calls,
+            prompt_tokens=after["prompt"] - before["prompt"],
+            output_tokens=after["output"] - before["output"])
+
+    
 
     return jsonify(session)
 
