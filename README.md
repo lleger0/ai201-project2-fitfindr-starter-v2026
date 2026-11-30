@@ -676,6 +676,15 @@ The cost of one run is calculated by taking the tokens spent so far and subtract
 
 
 **Run Log and Verdicts**
+| Criterion | Target | Run 1 | Run 2 | Run 3 | Verdict |
+|---|---|---|---|---|---|
+| 1. Retry attempt is documented in 3 of 3 times. | 3 of 3 | 3/3 | 3/3 | 3/3 | MET |
+| 2. An impossible query stops before the second tool. | 3 of 3 | 3/3 | 3/3 | 3/3 | MET |
+| 3.  Run takes under 5 seconds when ran locally. This does not include runs that are affected by rate limit. Target 4 of 5 | 4 of 5 | 5/5 | 5/5| 5/5 | MET |
+| 4. All runs both successful and unsuccessful appear in the logs and include time stamps. Target 3 of 3 tries |   3 of 3 | 3/3 | 3/3 | 3/3 | MET |
+| 5. All retry attempts are accessible. |  3 of 3 | 3/3 | 3/3 | 3/3 | MET |  
+
+
 **The Improvement**
 **What's still Broken**
 
