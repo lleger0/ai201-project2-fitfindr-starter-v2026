@@ -684,6 +684,26 @@ The cost of one run is calculated by taking the tokens spent so far and subtract
 | 4. All runs both successful and unsuccessful appear in the logs and include time stamps. Target 3 of 3 tries |   3 of 3 | 3/3 | 3/3 | 3/3 | MET |
 | 5. All retry attempts are accessible. |  3 of 3 | 3/3 | 3/3 | 3/3 | MET |  
 
+*Output from Sample Run*
+```
+# Criteria 5
+{"timestamp": "2026-11-29T23:12:52+00:00", "query": "denim jacket size XXS", "output": "Scored this vintage Wrangler cropped denim jacket in a light wash on Poshmark for $42. It has the best structured shoulders and is basically a blank canvas since there are no patches or pins yet. I’m leaning hard into the streetwear vibe today and styling it with double denim and chunky sneakers.", "seconds": 3.36, "model_calls": 2, "prompt_tokens": 722, "output_tokens": 234, "re_entry": ["size"]}
+{"timestamp": "2026-11-29T23:13:06+00:00", "query": "combat boots under $10", "output": "Scored these vintage tan suede Chelsea boots with elastic side panels and a stacked heel for just $44 on poshmark. They came with some scuffing on the toe that can easily be brushed out with suede cleaner, but honestly, I kind of like the worn-in western earth tones vibe. They totally anchor my casual streetwear look today.", "seconds": 2.83, "model_calls": 2, "prompt_tokens": 719, "output_tokens": 246, "re_entry": ["max_price"]}
+{"timestamp": "2026-11-29T23:13:17+00:00", "query": "graphic tee size XXL under $10", "output": "Found this super cute early 2000s baby tee with a butterfly graphic on Depop for just $18. It's a fitted crop length with a tag that says medium, though it definitely fits more like a small. Honestly obsessed with styling it today, especially how the pastel pink and purple vibes look mixed with some chunky streetwear pieces.", "seconds": 3.82, "model_calls": 2, "prompt_tokens": 734, "output_tokens": 250, "re_entry": ["max_price", "size"]}
+
+// Criteria 4
+{"timestamp": "2026-11-29T23:30:39+00:00", "status": "rejected", "error": "no query in the request body"}
+
+// Criteria 3
+{"timestamp": "2026-11-29T23:32:02+00:00", "query": "graphic tee under $30", "output": "Still obsessed with this super cute early 2000s baby tee with a butterfly graphic. It’s a fitted crop length with a tag that says medium, though it definitely fits more like a small. Snagged it on depop for just $18.00 and I'm leaning hard into that early 2000s off-duty vibe today.", "seconds": 2.16, "model_calls": 2, "prompt_tokens": 720, "output_tokens": 243, "re_entry": []}
+
+
+// Criteria 2
+{"timestamp": "2026-11-29T23:43:47+00:00", "query": "designer ballgown XXS under $10", "output": "Nothing in the listings matched description 'designer ballgown XXS', under $10.\nI also searched without the price ceiling, and that found nothing too.\nThings to change: try broader words — 'jacket' finds more than 'cropped corduroy jacket'.", "seconds": 1.35, "model_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "re_entry": ["max_price"]}
+{"timestamp": "2026-11-29T23:43:57+00:00", "query": "designer ballgown", "output": "Nothing in the listings matched description 'designer ballgown'.\nThings to change: try broader words — 'jacket' finds more than 'cropped corduroy jacket'.", "seconds": 0.6, "model_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "re_entry": []}
+
+```
+
 
 **The Improvement**
 **What's still Broken**
