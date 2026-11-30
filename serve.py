@@ -174,7 +174,7 @@ def ask():
     # calculating cost per run
     after = generate.token_counts()
 
-    log_run(query=query, 
+    log_run(status="success", query=query, 
             output=session["fit_card"] or session["error"],
             seconds=seconds, model_calls=generate.call_count() - calls,
             prompt_tokens=after["prompt"] - before["prompt"],
@@ -183,7 +183,7 @@ def ask():
 
     
 
-    return jsonify(session)
+    return jsonify(session),200
 
 
 if __name__ == "__main__":

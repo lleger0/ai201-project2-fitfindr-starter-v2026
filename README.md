@@ -627,7 +627,8 @@ Honestly it is unclear to say whether or not the change helped. All the tries fo
 
 ## Capstone
 
-**What This Extends*
+**What This Extends**
+The Capstone will be extending the FitFinder. FitFinder is a listing searching agent that allows users to find clothes according to their query. This model also creates outfit with the found piece of clothing, as well as create a sample fit card. 
 
 
 **The Shape**
@@ -681,7 +682,7 @@ The cost of one run is calculated by taking the tokens spent so far and subtract
 | 1. Retry attempt is documented in 3 of 3 times. | 3 of 3 | 3/3 | 3/3 | 3/3 | MET |
 | 2. An impossible query stops before the second tool. | 3 of 3 | 3/3 | 3/3 | 3/3 | MET |
 | 3.  Run takes under 5 seconds when ran locally. This does not include runs that are affected by rate limit. Target 4 of 5 | 4 of 5 | 5/5 | 5/5| 5/5 | MET |
-| 4. All runs both successful and unsuccessful appear in the logs and include time stamps. Target 3 of 3 tries |   3 of 3 | 3/3 | 3/3 | 3/3 | MET |
+| 4. All runs both successful and unsuccessful appear in the logs and include time stamps. |   3 of 3 | 3/3 | 3/3 | 3/3 | MET |
 | 5. All retry attempts are accessible. |  3 of 3 | 3/3 | 3/3 | 3/3 | MET |  
 
 *Output from Sample Run*
@@ -704,8 +705,14 @@ The cost of one run is calculated by taking the tokens spent so far and subtract
 
 ```
 
+**Diagnosis**
+I met all 5 criteria. My targets may have been set too low. One criteria that stands out to me is criteria 5, runs taking under 5 seconds. I was not expecting my runs to execute so quickly, they didn't come close to the 5 second mark. 
+I think I also should have been more creative with my criteria although I met my objective of testing the extension.
+
 
 **The Improvement**
+As an improvement, I'm going to add one more field to the logs, the status field. At the current moment only runs that fail have a status field. I'm adding that to all runs which is important since this is running on a server. I will also make the function return success code 200.
+
 **What's still Broken**
 
 
