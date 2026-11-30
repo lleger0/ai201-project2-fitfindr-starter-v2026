@@ -151,7 +151,7 @@ When asked for clothes under a price the model shouldn't return anything above t
 ## 4 All runs both successful and unsuccessful appear in the logs and include time stamps. Target 3 of 3 tries
 **Why this target:** This is to ensure that there is a proper paper trail for every run in the system. 
 
-## 5 All retry attempts are accessible. This means trying without size then trying without price. Target 3 of 3. This means testing 3 cases 3 times: no size, no prica, no size and no price
+## 5 All retry attempts are accessible. This means trying without size then trying without price. Target 3 of 3. This means testing 3 cases 3 times: no size, no price, no size and no price
 **Why this target:** This is to ensure that all retry fields are accessible. This means that both the size and price fields can be used.
 
 
