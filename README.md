@@ -673,6 +673,8 @@ What each log record holds, and at least ten entries pasted as text
 **What It Costs**
 
 In 10 runs, the prompt token average is 720.5. The output token average is 234.
+For 100 people everyday for a year that would be 720.5 *100 *365, 26298250 prompt tokens and 234 * 100 *365 8,541,000 output tokens for the year.
+
 The cost of one run is calculated by taking the tokens spent so far and subtracting it by the tokens spent after running the system. This calculation is located in `serve.py`.
 
 
@@ -755,3 +757,9 @@ The items in the listings have many fields that aren't used. A future feature co
 
 
 **How I used AI**
+
+*Moment 1*
+
+- *What I asked for:* Assistance in writing the code for the auto-retry functionality
+- *What came back:* edited code in agent.py with clear instructions
+- *What I changed:* I used the code in agent.py while also changing certain features that I disagreed with.
