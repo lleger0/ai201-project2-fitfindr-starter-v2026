@@ -651,7 +651,7 @@ Instructions for running this application using a server is located in RUNNING.m
 **Instrumentation**
 What each log record holds, and at least ten entries pasted as text
 
-```
+```json
 {"timestamp": "2026-11-29T18:41:28+00:00", "query": "graphic tee under $30", "output": "Score this super cute early 2000s baby tee with a butterfly graphic from depop for only $18. It's a fitted crop length with a tag that says medium, though it definitely fits more like a small. I'm obsessed with how the pink and purple print pops whether I'm dressing it down with baggy jeans or leaning into that edgy contrast with a black jacket and boots.", "seconds": 6.0, "model_calls": 2, "prompt_tokens": 697, "output_tokens": 225}
 {"timestamp": "2026-11-29T18:41:34+00:00", "query": "graphic tee under $30", "output": "Obsessed with this super cute early 2000s baby tee with butterfly graphic I just scored on Depop. It's a fitted crop length with a pink and purple print, and for only $18 it totally makes the whole Y2K streetwear vibe. Just a heads up that the tag says medium, but it definitely fits more like a small.", "seconds": 2.2, "model_calls": 2, "prompt_tokens": 768, "output_tokens": 287}
 {"timestamp": "2026-11-29T18:41:38+00:00", "query": "graphic tee under $30", "output": "Found this super cute early 2000s baby tee with a butterfly graphic on Depop for just eighteen bucks. The tag says medium, but it fits more like a small with that perfect fitted crop length. Paired it with baggy denim and chunky sneakers today for the ultimate Y2K throwback moment.", "seconds": 2.52, "model_calls": 2, "prompt_tokens": 750, "output_tokens": 257}
@@ -713,7 +713,44 @@ I think I also should have been more creative with my criteria although I met my
 **The Improvement**
 As an improvement, I'm going to add one more field to the logs, the status field. At the current moment only runs that fail have a status field. I'm adding that to all runs which is important since this is running on a server. I will also make the function return success code 200.
 
-**What's still Broken**
+**Run Log After**
+| Criterion | Target | Run 1 | Run 2 | Run 3 | Verdict |
+|---|---|---|---|---|---|
+| 1. Retry attempt is documented in 3 of 3 times. | 3 of 3 | 3/3 | 3/3 | 3/3 | MET |
+| 2. An impossible query stops before the second tool. | 3 of 3 | 3/3 | 3/3 | 3/3 | MET |
+| 3.  Run takes under 5 seconds when ran locally. This does not include runs that are affected by rate limit. Target 4 of 5 | 4 of 5 | 5/5 | 5/5| 5/5 | MET |
+| 4. All runs both successful and unsuccessful appear in the logs and include time stamps. |   3 of 3 | 3/3 | 3/3 | 3/3 | MET |
+| 5. All retry attempts are accessible. |  3 of 3 | 3/3 | 3/3 | 3/3 | MET |  
+
+*Output from Sample Run*
+```json
+//Criteria 5
+{"timestamp": "2026-11-30T02:05:21+00:00", "status": "success", "query": "denim jacket size XXS", "output": "Scored this vintage Wrangler light wash cropped denim jacket on Poshmark for $42 and I'm obsessed. It has the best structured shoulders and is a total blank canvas with no patches or pins yet. Honestly thinking about leaving it plain or maybe adding some embroidery later.", "seconds": 3.2, "model_calls": 2, "prompt_tokens": 704, "output_tokens": 210, "re_entry": ["size"]}
+{"timestamp": "2026-11-30T02:05:24+00:00", "status": "success", "query": "combat boots under $10", "output": "Scored these tan suede Chelsea boots with elastic side panels and a stacked heel for just $44 on Poshmark. They've got a little scuffing on the toe, but honestly, it'll buff right out with some suede cleaner. Obsessed with how they ground these slouchy earth-toned fits with a cool, vintage western edge.", "seconds": 3.07, "model_calls": 2, "prompt_tokens": 697, "output_tokens": 227, "re_entry": ["max_price"]}
+{"timestamp": "2026-11-30T02:05:28+00:00", "status": "success", "query": "graphic tee size XXL under $10", "output": "Found this super cute early 2000s baby tee with a butterfly graphic on Depop for just eighteen bucks. The tag says medium, but it fits like a small with a totally fitted crop length. Honestly living for this pastel pink and purple moment.", "seconds": 3.61, "model_calls": 2, "prompt_tokens": 735, "output_tokens": 232, "re_entry": ["max_price", "size"]}
+
+// Criteria 4
+{"timestamp": "2026-11-30T02:08:20+00:00", "status": "success", "query": "graphic tee under $30", "output": "Found this super cute early 2000s baby tee with a butterfly graphic and I am obsessed. It's a fitted crop length in a medium that fits like a small, so it's giving major Y2K pop star off-duty. Snagged it on Depop for just $18 and it looks so good with baggy jeans or tailored trousers.", "seconds": 2.24, "model_calls": 2, "prompt_tokens": 720, "output_tokens": 241, "re_entry": []}
+
+
+// Criteria 3
+{"timestamp": "2026-11-30T02:11:04+00:00", "status": "success", "query": "graphic tee under $30", "output": "Found this super cute early 2000s baby tee with a butterfly graphic on Depop for just eighteen dollars. It's a fitted crop length with a tag that says medium, though it definitely fits more like a small. I love pairing it with baggy jeans and my chunky sneakers for that ultimate Y2K streetwear vibe.", "seconds": 2.24, "model_calls": 2, "prompt_tokens": 727, "output_tokens": 239, "re_entry": []}
+
+
+// Criteria 2
+{"timestamp": "2026-11-30T02:11:50+00:00", "status": "success", "query": "designer ballgown size XXS under $10", "output": "Nothing in the listings matched description 'designer ballgown', size XXS, under $10.\nI also searched without the price ceiling and the size, and that found nothing too.\nThings to change: try broader words — 'jacket' finds more than 'cropped corduroy jacket'.", "seconds": 1.89, "model_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "re_entry": ["max_price", "size"]}
+{"timestamp": "2026-11-30T02:11:50+00:00", "status": "success", "query": "designer ballgown", "output": "Nothing in the listings matched description 'designer ballgown'.\nThings to change: try broader words — 'jacket' finds more than 'cropped corduroy jacket'.", "seconds": 0.63, "model_calls": 0, "prompt_tokens": 0, "output_tokens": 0, "re_entry": []}
+```
+*Did it help, and how do I know:*
+
+The improvement helped make the logs more uniform, clear, and standard. Since the criteria had already been met during the first run, nothing changed in that area.
+
+
+**What's Still Broken**
+
+I could have more specific status for the logs. For example, if the query never reaches the 2nd tool, that should have a different status. That idea brings into question what a "success" run means. 
+
+The items in the listings have many fields that aren't used. A future feature could be using those fields for more accurate search or using those fields to create better outfit descriptions and fitcards.
 
 
 
