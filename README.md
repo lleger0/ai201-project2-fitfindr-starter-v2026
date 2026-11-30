@@ -630,6 +630,8 @@ Honestly it is unclear to say whether or not the change helped. All the tries fo
 **What This Extends**
 The Capstone will be extending the FitFinder. FitFinder is a listing searching agent that allows users to find clothes according to their query. This model also creates outfit with the found piece of clothing, as well as create a sample fit card. 
 
+New Changes include: being able to run this anywhere using a server, a re-entry function that allows a query to be rechecked without size and price fields, and a logging system with timestamps and necessary data.
+
 
 **The Shape**
 
@@ -763,3 +765,9 @@ The items in the listings have many fields that aren't used. A future feature co
 - *What I asked for:* Assistance in writing the code for the auto-retry functionality
 - *What came back:* edited code in agent.py with clear instructions
 - *What I changed:* I used the code in agent.py while also changing certain features that I disagreed with.
+
+*Moment 2*
+
+- *What I asked for:* Advice on what should be out of scope for this project
+- *What came back:* Three options of what should be out of scope for this project
+- *What I changed:* I use 2 of the 3 options that were most relevant to this project.
